@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>StepStyle Shoes</title>
+
+<style>
+body { margin:0; font-family:Arial; }
+
+/* Navbar */
+.navbar {
+    display:flex;
+    justify-content:space-between;
+    padding:15px 30px;
+    background:black;
+    color:white;
+}
+
+/* Banner */
+.banner {
+    background:url('https://images.unsplash.com/photo-1542291026-7eec264c27ff') center/cover;
+    height:250px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    font-size:28px;
+}
+
+/* Products */
+.products {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    padding:20px;
+}
+
+.card {
+    border:1px solid #ddd;
+    padding:10px;
+    text-align:center;
+    cursor:pointer;
+}
+.card:hover {
+    box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+.card img {
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+
+/* Product Details Page */
+#productPage {
+    display:none;
+    padding:30px;
+}
+
+.detail-container {
+    display:flex;
+    gap:40px;
+}
+
+.detail-container img {
+    width:300px;
+    height:300px;
+    object-fit:cover;
+}
+
+button {
+    padding:10px 20px;
+    background:black;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+/* Back Button */
+.back {
+    margin-bottom:20px;
+    cursor:pointer;
+    color:blue;
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+<h2>StepStyle</h2>
+<div>Home | Men | Women | Sports</div>
+</div>
+
+<div class="banner">
+Latest Shoes Collection
+</div>
+
+<!-- PRODUCT LIST -->
+<div id="homePage">
+<div class="products" id="productList"></div>
+</div>
+
+<!-- PRODUCT DETAILS -->
+<div id="productPage">
+<div class="back" onclick="goBack()">⬅ Back</div>
+
+<div class="detail-container">
+    <img id="detailImg">
+    <div>
+        <h2 id="detailName"></h2>
+        <h3 id="detailPrice"></h3>
+        <p id="detailDesc"></p>
+        <button onclick="orderNow()">Order Now</button>
+    </div>
+</div>
+</div>
+
+<script>
+let shoes = [];
+
+let images = [
+"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=400&q=80",
+"https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&w=400&q=80",
+"https://images.unsplash.com/photo-1520256862855-398228c41684?auto=format&fit=crop&w=400&q=80",
+"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=400&q=80",
+"https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=400&q=80"
+];
+
+// create 30 products
+for(let i=0;i<30;i++){
+    shoes.push({
+        name:"Campus Style Shoe "+(i+1),
+        price:999 + i*100,
+        img:images[i%images.length],
+        desc:"Premium stylish shoes with high comfort and durability. Perfect for daily wear."
+    });
+}
+
+let container=document.getElementById("productList");
+
+// show products
+shoes.forEach((shoe,index)=>{
+    container.innerHTML+=`
+    <div class="card" onclick="openProduct(${index})">
+        <img src="${shoe.img}">
+        <h3>${shoe.name}</h3>
+        <p>₹${shoe.price}</p>
+    </div>`;
+});
+
+let currentProduct = {};
+
+// open product (same page)
+function openProduct(index){
+    currentProduct = shoes[index];
+
+    document.getElementById("homePage").style.display="none";
+    document.getElementById("productPage").style.display="block";
+
+    document.getElementById("detailImg").src=currentProduct.img;
+    document.getElementById("detailName").innerText=currentProduct.name;
+    document.getElementById("detailPrice").innerText="₹"+currentProduct.price;
+    document.getElementById("detailDesc").innerText=currentProduct.desc;
+}
+
+// back to home
+function goBack(){
+    document.getElementById("productPage").style.display="none";
+    document.getElementById("homePage").style.display="block";
+}
+
+// order
+function orderNow(){
+    let msg=`Order:
+Product: ${currentProduct.name}
+Price: ₹${currentProduct.price}`;
+
+    let phone="919616320500"; // PUT YOUR NUMBER
+
+    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`);
+}
+</script>
+
+</body>
+</html>
