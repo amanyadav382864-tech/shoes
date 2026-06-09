@@ -542,14 +542,15 @@ header {
 /* PRODUCT DETAILS PAGE */
 #productPage {
     display: none;
-    padding: 50px;
-    max-width: 1200px;
-    margin: 0 auto;
+    padding: 0;
+    max-width: 100%;
+    margin: 0;
     min-height: 100vh;
+    background: white;
 }
 
 .back {
-    margin-bottom: 30px;
+    margin-bottom: 20px;
     cursor: pointer;
     color: #667eea;
     font-size: 16px;
@@ -565,24 +566,29 @@ header {
 .detail-container {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 50px;
+    gap: 60px;
     align-items: start;
     background: white;
-    padding: 40px;
-    border-radius: 10px;
-    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding-left: 80px;
+    padding-right: 80px;
+    padding-top: 40px;
+    padding-bottom: 40px;
 }
 
 .detail-gallery {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 15px;
 }
 
 .detail-main-image {
     overflow: hidden;
     border-radius: 12px;
     background: #f4f6ff;
+    height: 400px;
 }
 
 .detail-main-image img {
@@ -631,40 +637,41 @@ header {
 
 .detail-info h2 {
     font-size: 32px;
-    margin-bottom: 15px;
+    margin-bottom: 12px;
     color: #333;
 }
 
 .detail-rating {
     color: #ffd700;
     font-size: 14px;
-    margin-bottom: 20px;
+    margin-bottom: 15px;
 }
 
 .detail-price {
     font-size: 28px;
     color: #667eea;
     font-weight: bold;
-    margin-bottom: 20px;
+    margin-bottom: 15px;
 }
 
 .detail-desc {
     color: #666;
     font-size: 16px;
-    line-height: 1.8;
-    margin-bottom: 30px;
+    line-height: 1.6;
+    margin-bottom: 25px;
 }
 
 .detail-features {
     background: #f8f9fa;
-    padding: 20px;
+    padding: 18px;
     border-radius: 8px;
-    margin-bottom: 30px;
+    margin-bottom: 25px;
 }
 
 .detail-features h4 {
-    margin-bottom: 15px;
+    margin-bottom: 12px;
     color: #333;
+    font-size: 16px;
 }
 
 .detail-features ul {
@@ -672,8 +679,9 @@ header {
 }
 
 .detail-features li {
-    padding: 8px 0;
+    padding: 6px 0;
     color: #666;
+    font-size: 14px;
 }
 
 .detail-features li::before {
@@ -686,18 +694,19 @@ header {
 .quantity-selector {
     display: flex;
     align-items: center;
-    gap: 20px;
-    margin-bottom: 30px;
+    gap: 15px;
+    margin-bottom: 25px;
 }
 
 .quantity-selector label {
     font-weight: bold;
     color: #333;
+    font-size: 15px;
 }
 
 .quantity-selector input {
-    width: 60px;
-    padding: 8px;
+    width: 70px;
+    padding: 8px 12px;
     border: 2px solid #ddd;
     border-radius: 5px;
     font-size: 16px;
@@ -951,10 +960,25 @@ footer {
         font-size: 24px;
     }
 
+    .card-info p {
+        display: none;
+    }
+
+    .card-actions {
+        justify-content: center;
+    }
+
+    .card-link {
+        width: 100%;
+        text-align: center;
+    }
+
     .detail-container {
         grid-template-columns: 1fr;
         gap: 30px;
         padding: 20px;
+        margin: 0;
+        box-shadow: none;
     }
 
     .detail-info h2 {
@@ -1203,6 +1227,77 @@ footer {
         font-size: 12px;
     }
 
+    #productPage {
+        padding: 20px 10px;
+        min-height: auto;
+    }
+
+    .detail-container {
+        padding: 20px;
+        gap: 20px;
+        border-radius: 8px;
+    }
+
+    .detail-gallery,
+    .detail-info {
+        width: 100%;
+    }
+
+    .detail-main-image {
+        min-height: 300px;
+        height: 300px;
+    }
+
+    .detail-thumbnails {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .detail-info h2 {
+        font-size: 22px;
+        margin-bottom: 10px;
+    }
+
+    .detail-price {
+        font-size: 22px;
+        margin-bottom: 12px;
+    }
+
+    .detail-desc {
+        font-size: 14px;
+        margin-bottom: 18px;
+    }
+
+    .detail-features {
+        padding: 15px;
+        margin-bottom: 18px;
+    }
+
+    .detail-features h4 {
+        font-size: 14px;
+        margin-bottom: 10px;
+    }
+
+    .detail-features li {
+        font-size: 13px;
+        padding: 4px 0;
+    }
+
+    .quantity-selector {
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+
+    .quantity-selector input {
+        width: 60px;
+        padding: 7px 10px;
+        font-size: 14px;
+    }
+
+    .back {
+        display: none;
+    }
+
     .newsletter {
         padding: 25px 15px;
     }
@@ -1422,33 +1517,43 @@ footer {
 
     .detail-container {
         grid-template-columns: 1fr;
-        gap: 26px;
-        padding: 18px;
+        gap: 24px;
+        padding: 22px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.06);
     }
 
     .detail-info h2 {
         font-size: 24px;
+        margin-bottom: 10px;
     }
 
     .detail-price {
         font-size: 22px;
+        margin-bottom: 12px;
     }
 
     .detail-desc {
         font-size: 15px;
+        margin-bottom: 20px;
     }
 
     .detail-features {
         padding: 16px;
+        margin-bottom: 20px;
+    }
+
+    .detail-features h4 {
+        font-size: 15px;
+        margin-bottom: 10px;
     }
 
     .quantity-selector {
-        flex-direction: column;
-        align-items: flex-start;
+        gap: 15px;
+        margin-bottom: 20px;
     }
 
     .quantity-selector input {
-        width: 100%;
+        width: 70px;
     }
 
     .testimonials {
@@ -1549,14 +1654,47 @@ footer {
 
     .detail-container {
         padding: 16px;
+        gap: 18px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
     }
 
     .detail-info h2 {
         font-size: 22px;
+        margin-bottom: 8px;
     }
 
     .detail-price {
         font-size: 20px;
+        margin-bottom: 10px;
+    }
+
+    .detail-desc {
+        font-size: 14px;
+        margin-bottom: 15px;
+    }
+
+    .detail-features {
+        padding: 14px;
+        margin-bottom: 15px;
+    }
+
+    .detail-features h4 {
+        font-size: 14px;
+    }
+
+    .detail-main-image {
+        min-height: 280px;
+        height: 280px;
+    }
+
+    .quantity-selector {
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+
+    .quantity-selector input {
+        width: 55px;
+        padding: 6px 8px;
     }
 
     .testimonials {
@@ -1641,6 +1779,78 @@ footer {
         font-size: 11px;
     }
 }
+
+@media (max-width: 1200px) {
+    #productPage {
+        padding: 30px 0;
+    }
+
+    .detail-container {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 22px;
+        margin: 0 30px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    }
+}
+
+@media (min-width: 1201px) {
+    .detail-main-image {
+        height: 500px;
+    }
+
+    .detail-info h2 {
+        font-size: 36px;
+        margin-bottom: 15px;
+    }
+
+    .detail-price {
+        font-size: 32px;
+        margin-bottom: 20px;
+    }
+
+    .detail-desc {
+        font-size: 17px;
+        margin-bottom: 30px;
+    }
+
+    .detail-features {
+        padding: 22px;
+        margin-bottom: 30px;
+    }
+
+    .detail-features h4 {
+        font-size: 17px;
+        margin-bottom: 15px;
+    }
+
+    .quantity-selector {
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+
+    .quantity-selector input {
+        width: 80px;
+        padding: 10px 15px;
+        font-size: 16px;
+    }
+
+    button {
+        padding: 16px 40px;
+        font-size: 17px;
+    }
+}
+
+@media (max-width: 992px) {
+    .navbar {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding: 16px 18px;
+    }
+}
 </style>
 </head>
 
@@ -1667,10 +1877,10 @@ footer {
 <!-- HERO BANNER WITH CURSOR-CONTROLLED SLIDER -->
 <div class="banner" onmousemove="handleSliderMouse(event)">
     <div class="slider-container" id="sliderContainer">
-        <div class="slider-item active" style="background-image: url('0/1.jpeg')"></div>
-        <div class="slider-item" style="background-image: url('261.jpg')"></div>
-        <div class="slider-item" style="background-image: url('3.jpg')"></div>
-        <div class="slider-item" style="background-image: url('0/3.jpeg')"></div>
+        <div class="slider-item active" style="background-image: url('poster/1.jpeg')"></div>
+        <div class="slider-item" style="background-image: url('poster/6.jpeg')"></div>
+        <div class="slider-item" style="background-image: url('poster/4.jpeg')"></div>
+        <div class="slider-item" style="background-image: url('poster/7.jpeg')"></div>
     </div>
 
     <div class="banner-content">
@@ -1752,7 +1962,7 @@ footer {
 
 <!-- PRODUCT DETAILS PAGE -->
 <div id="productPage">
-    <div class="back" onclick="goBack()">⬅ Back to Products</div>
+    
 
     <div class="detail-container">
         <div class="detail-gallery">
@@ -1844,11 +2054,11 @@ let shoes = [
         href: '#product-0',
         name: 'Fashion Sneakers',
         price: 499,
-        img: '0.jpg.jpg',
+        img: 'images/0.jpg.jpg',
         images: [
-            '01.jpg.jpg',
-            '0.jpg.jpg',
-            '02.jpg.jpg'
+            'images/01.jpg.jpg',
+            'images/0.jpg.jpg',
+            'images/02.jpg.jpg'
         ],
         desc: 'Fashion Sneakers are the epitome of street-smart elegance, designed to complement a diverse range of personal styles and outfits.',
         category: 'men'
@@ -1859,11 +2069,11 @@ let shoes = [
         href: '#product-1',
         name: 'Vigent Sneakers For Women',
         price: 600,
-        img: '2.webp',
+        img: 'images/2.webp',
         images: [
-            '21.jpeg',
-            '22.jpeg',
-            '23.jpeg'
+            'images/21.jpeg',
+            'images/22.jpeg',
+            'images/23.jpeg'
         ],
         desc: 'Sneakers for Women Comfortable Synthetic Leather Shoes for Woman, Lace-Up Casual Girls Shoe, Lightweight Sneaker Shoes for Woman.',
         category: 'women'
@@ -1874,11 +2084,11 @@ let shoes = [
         href: '#product-2',
         name: 'Campus Ferox Running Shoes',
         price: 1049,
-        img: '11.jpeg',
+        img: 'images/11.jpeg',
         images: [
-            '1.webp',
-            '12.webp',
-            '13.webp'
+            'images/1.webp',
+            'images/12.webp',
+            'images/13.webp'
         ],
         desc: 'Step into everyday comfort and style with the Campus Ferox Running Shoes for Men.',
         category: 'sports'
@@ -1889,11 +2099,11 @@ let shoes = [
         href: '#product-3',
         name: 'Campus North PLus Running Shoes',
         price: 1299,
-        img: '3.jpg',
+        img: 'images/3.jpg',
         images: [
-            '31.jpg',
-            '32.jpg',
-            '33.jpg'
+            'images/31.jpg',
+            'images/32.jpg',
+            'images/33.jpg'
         ],
         desc: 'The premium quality upper adds to the overall look and provides necessary cushioning to your feet.',
         category: 'men'
@@ -1904,11 +2114,11 @@ let shoes = [
         href: '#product-4',
         name: 'Campus Women Ciara Running Shoes',
         price: 1249,
-        img: '4.jpg',
+        img: 'images/4.jpg',
         images: [
-            '41.jpg',
-            '42.jpg',
-            '43.jpg'
+            'images/41.jpg',
+            'images/42.jpg',
+            'images/43.jpg'
         ],
         desc: 'These shoes for women feature a cushioned insole and breathable mesh upper for all-day comfort.',
         category: 'women'
@@ -1919,11 +2129,11 @@ let shoes = [
         href: '#product-5',
         name: 'Bacca Bucci Men Lace Up Shoes',
         price: 1600,
-        img: '5.jpg',
+        img: 'images/5.jpg',
         images: [
-            '51.jpg',
-            '52.jpg',
-            '53.jpg'
+            'images/51.jpg',
+            'images/52.jpg',
+            'images/53.jpg'
         ],
         desc: 'The Bacca Bucci Cappuccino Skystompers blend classic high-top design with fresh, modern lines, capturing a timeless style that transcends trends.',
         category: 'sports'
@@ -1934,11 +2144,11 @@ let shoes = [
         href: '#product-6',
         name: 'Campus Hurricane Running Shoes',
         price: 1000,
-        img: '6.jpg',
+        img: 'images/6.jpg',
         images: [
-            '61.jpg',
-            '62.jpg',
-            '63.jpg'
+            'images/61.jpg',
+            'images/62.jpg',
+            'images/63.jpg'
         ],
         desc: 'The breathable mesh upper of these shoes for men ensures comfortable feet with optimal air circulation..',
         category: 'men'
@@ -1949,11 +2159,11 @@ let shoes = [
         href: '#product-7',
         name: 'ASIAN Stella-02 Women’s Sneakers',
         price: 795,
-        img: '7.jpg',
+        img: 'images/7.jpg',
         images: [
-            '71.jpg',
-            '72.jpg',
-            '73.jpg'
+            'images/71.jpg',
+            'images/72.jpg',
+            'images/73.jpg'
         ],
         desc: 'ASIAN Stella-02 Women’s Sneakers | Comfortable Walking, Running & Casual Shoes | Stylish Lightweight Design with Steady Grip.',
         category: 'women'
@@ -1964,11 +2174,11 @@ let shoes = [
         href: '#product-8',
         name: 'Bacca Bucci Men Lace Up Sneaker Shoes',
         price: 1195,
-        img: '8.jpg',
+        img: 'images/8.jpg',
         images: [
-            '82.jpg',
-            '83.jpg',
-            '84.jpg'
+            'images/82.jpg',
+            'images/83.jpg',
+            'images/84.jpg'
         ],
         desc: 'Versatile Style Fusion: Merging timeless shades with modern contours, the Bacca Bucci Urban Genesis 1.0 Sneakers are the epitome of street-smart elegance, designed to complement a diverse range of personal styles and outfits.',
         category: 'sports'
@@ -1979,11 +2189,11 @@ let shoes = [
         href: '#product-9',
         name: 'Bacca Bucci Men Lace Up Hiking Boot',
         price: 1454,
-        img: '9.jpg',
+        img: 'images/9.jpg',
         images: [
-            '91.jpg',
-            '92.jpg',
-            '93.jpg'
+            'images/91.jpg',
+            'images/92.jpg',
+            'images/93.jpg'
         ],
         desc: 'Premium stylish shoes with high comfort and durability. Perfect for daily wear.',
         category: 'men'
@@ -1994,11 +2204,11 @@ let shoes = [
         href: '#product-10',
         name: 'Campus Women\'s GRIT Sneakers',
         price: 1395,
-        img: '10.jpg',
+        img: 'images/10.jpg',
         images: [
-            '101.jpg',
-            '102.jpg',
-            '103.jpg'
+            'images/101.jpg',
+            'images/102.jpg',
+            'images/103.jpg'
         ],
         desc: 'these sneakers to be of good quality, with top-notch comfort and a perfect fit. the soft cushioning, lightweight design, and good value for money.',
         category: 'women'
@@ -2009,11 +2219,11 @@ let shoes = [
         href: '#product-11',
         name: 'Skechers Men Sneaker Shoes',
         price: 24000,
-        img: '11.jpg',
+        img: 'images/11.jpg',
         images: [
-            '111.jpg',
-            '112.jpg',
-            '113.jpg'
+            'images/111.jpg',
+            'images/112.jpg',
+            'images/113.jpg'
         ],
         desc: 'Whether you are out for a jog or hitting the gym, this cushioned, flexible trainer gives you the performance you need. Feel the burn when you get active in this sporty athletic sneaker from Skechers. The super-comfortable Energy Afterburn Sneaker features a cool leather upper and a padded heel for extra shock absorption. A non-slip rubber outsole delivers superb traction, and a cushioned midsole provides comfort all day long.',
         category: 'sports'
@@ -2024,11 +2234,11 @@ let shoes = [
         href: '#product-12',
         name: 'Bacca Bucci Men Lace Up Basketball Shoe',
         price: 1499,
-        img: '12.jpg',
+        img: 'images/12.jpg',
         images: [
-            '121.jpg',
-            '122.jpg',
-            '123.jpg'
+            'images/121.jpg',
+            'images/122.jpg',
+            'images/123.jpg'
         ],
         desc: 'Premium stylish shoes with high comfort and durability. Perfect for daily wear.',
         category: 'men'
@@ -2039,11 +2249,11 @@ let shoes = [
         href: '#product-13',
         name: 'DOCTOR EXTRA SOFT',
         price: 995,
-        img: '13.jpg',
+        img: 'images/13.jpg',
         images: [
-            '131.jpg',
-            '132.jpg',
-            '133.jpg'
+            'images/131.jpg',
+            'images/132.jpg',
+            'images/133.jpg'
         ],
         desc: 'DOCTOR EXTRA SOFT Flexible Memory Foam Women\'s Shoes for Walking Gym Training,Casual, Sports,Slip-On,Lightweight Lace up Athletics Slipon Running Sneaker for Ladies & Girls.',
         category: 'women'
@@ -2054,11 +2264,11 @@ let shoes = [
         href: '#product-14',
         name: 'Campus Style Shoe 15',
         price: 1095,
-        img: '14.jpg',
+        img: 'images/14.jpg',
         images: [
-            '141.jpg',
-            '142.jpg',
-            '143.jpg'
+            'images/141.jpg',
+            'images/142.jpg',
+            'images/143.jpg'
         ],
         desc: ' These sneakers are designed to combine both style and support, making them ideal for fashionable streetwear enthusiasts.',
         category: 'sports'
@@ -2069,11 +2279,11 @@ let shoes = [
         href: '#product-15',
         name: 'Bacca Bucci Men Velcro Athletic Shoes',
         price: 395,
-        img: '15.jpg',
+        img: 'images/15.jpg',
         images: [
-            '151.jpg',
-            '152.jpg',
-            '153.jpg'
+            'images/151.jpg',
+            'images/152.jpg',
+            'images/153.jpg'
         ],
         desc: 'Give yourself the advantage of comfortable feet while you flaunt your style. In these shoes from Hotstyle, you can make an impression and how! The crafting of this pair with lace up ensures that your feet have a perfect fit. The popular brand, Hotstyle offers a wide spectrum of stylish footwear that are a fusion of contemporary designs and impeccable quality materials thus, reflecting the spirit of youth.',
         category: 'men'
@@ -2084,11 +2294,11 @@ let shoes = [
         href: '#product-16',
         name: 'Campus Women\'s PLUZZ Walking Shoes',
         price: 999,
-        img: '16.jpg',
+        img: 'images/16.jpg',
         images: [
-            '161.jpg',
-            '162.jpg',
-            ''
+            'images/161.jpg',
+            'images/162.jpg',
+            'images/163.jpg'
         ],
         desc: 'Step into comfort heaven! These walking shoes for women come with the softest footbed, giving you that walking-on-clouds feeling all day long.',
         category: 'women'
@@ -2099,11 +2309,11 @@ let shoes = [
         href: '#product-17',
         name: 'U.S. Polo ASSN. Mens Skylar 2.0 Sneaker',
         price: 2699,
-        img: '17.jpg',
+        img: 'images/17.jpg',
         images: [
-            '171.jpg',
-            '172.jpg',
-            '173.jpg'
+            'images/171.jpg',
+            'images/172.jpg',
+            'images/173.jpg'
         ],
         desc: 'U.S. Polo ASSN. Mens Skylar 2.0 Sneaker.',
         category: 'sports'
@@ -2114,11 +2324,11 @@ let shoes = [
         href: '#product-18',
         name: 'Puma Unisex-Adult Skyrocket Lite Running Shoe',
         price: 2100,
-        img: '18.jpg',
+        img: 'images/18.jpg',
         images: [
-            '181.jpg',
-            '182.jpg',
-            '183.jpg'
+            'images/181.jpg',
+            'images/182.jpg',
+            'images/183.jpg'
         ],
         desc: 'Introducing the Skyrocket Lite, PUMA\'s most exciting new performance shoe, exactly what you need to go fast and go far. Offering great durability and traction wherever you run, the Skyrocket upper is breathable and comfortable and ready for anything.',
         category: 'men'
@@ -2129,11 +2339,11 @@ let shoes = [
         href: '#product-19',
         name: 'Bacca Bucci Women Lace Up Sneaker Shoes',
         price: 1450,
-        img: '19.jpg',
+        img: 'images/19.jpg',
         images: [
-            '191.jpg',
-            '192.jpg',
-            '193.jpg'
+            'images/191.jpg',
+            'images/192.jpg',
+            'images/193.jpg'
         ],
         desc: 'These Bacca Bucci Women Low Top Flat Sole Sneakers puts a premium spin on what you know and love: stitched overlays, cool colors, and just the right amount of hoops style to turn heads. A twin color on the upper lets you show off your street fashion, and the worn-in look and soft foam midsole feel like your favorite vintage sneakers.',
         category: 'women'
@@ -2144,11 +2354,11 @@ let shoes = [
         href: '#product-20',
         name: 'JQR Men\'s Foxx Running Shoes',
         price: 1300,
-        img: '20.jpg',
+        img: 'images/20.jpg',
         images: [
-            '201.jpg',
-            '202.jpg',
-            '203.jpg'
+            'images/201.jpg',
+            'images/202.jpg',
+            'images/203.jpg'
         ],
         desc: 'JQR Men\'s ZONDA SKY/T.BLU Running Shoes 9-Uk/India.',
         category: 'sports'
@@ -2159,11 +2369,11 @@ let shoes = [
         href: '#product-21',
         name: 'SPARX Casual Shoe SM-9059 for Men',
         price: 899,
-        img: '21.jpg',
+        img: 'images/21.jpg',
         images: [
-            '211.jpg',
-            '212.jpg',
-            '213.jpg'
+            'images/211.jpg',
+            'images/212.jpg',
+            'images/213.jpg'
         ],
         desc: 'Representing the SM 9059 article, these white casual shoes for men showcase a clean and versatile design. Crafted with a synthetic upper and PVC sole, they are perfect for various occasions with their classic lace-up closure.',
         category: 'men'
@@ -2174,11 +2384,11 @@ let shoes = [
         href: '#product-22',
         name: 'Shoetopia Women Lace Up Sneaker Shoes',
         price: 699,
-        img: '22.jpg',
+        img: 'images/22.jpg',
         images: [
-            '221.jpg',
-            '222.jpg',
-            '223.jpg'
+            'images/221.jpg',
+            'images/222.jpg',
+            'images/223.jpg'
         ],
         desc: 'Reinvent your style with these casual comfertable sneakers. Grab a classic pair of sneakers and turn heads with your remarkable style, these shoes are made to complement every style of yours. Lace up for a fun day out in shorts or jeans. Or pair these with your favorite bodycon dress like a true fashionista.',
         category: 'women'
@@ -2189,11 +2399,11 @@ let shoes = [
         href: '#product-23',
         name: 'OFF LIMITS Men\'s Roger Plus Size Running Shoes',
         price: 2399,
-        img: '23.jpg',
+        img: 'images/23.jpg',
         images: [
-            '231.jpg',
-            '232.jpg',
-            '233.jpg'
+            'images/231.jpg',
+            'images/232.jpg',
+            'images/233.jpg'
         ],
         desc: 'Discover the fusion of style and superior comfort. The ROGER in bold black features a breathable mesh and synthetic upper that keeps your feet cool all day long. Lace up for a secure, customizable fit, while the super soft EVA insock cradles every step. Built on a durable PHYLON and TPR sole designed to handle whatever you throw at it, this big and tall silhouette proves that looking sharp and feeling amazing go hand in hand. Your feet will thank you.',
         category: 'sports'
@@ -2204,11 +2414,11 @@ let shoes = [
         href: '#product-24',
         name: 'Boldfit Sneakers for Man Lightweight Shoes for Men ',
         price: 1555,
-        img: '24.jpg',
+        img: 'images/24.jpg',
         images: [
-            '241.jpg',
-            '242.jpg',
-            '243.jpg'
+            'images/241.jpg',
+            'images/242.jpg',
+            'images/243.jpg'
         ],
         desc: 'Boldfit introducing the ZeonX mens High-Top Sneakers. Command attention with a premium PU leather upper and ankle-hugging design, offering enhanced support and a bold, stylish look. The Lycra lining provides a supremely soft, irritation-free, and snug fit, ensuring all-day comfort. Engineered for durability, the lightweight TRP sole delivers superior cushioning and reliable shock absorption, perfect for street style or your gym workout. A high-performance rubber outsole guarantees exceptional grip and stability on any terrain, enhancing ankle security. These versatile high-top shoes are ideal for active daily routines, blending durable function with a dominating fashion statement. The ultimate sneaker shoes for men. Elevate your presence and comfort.',
         category: 'men'
@@ -2219,11 +2429,11 @@ let shoes = [
         href: '#product-25',
         name: 'Campus Women\'s FILT Sneakers',
         price: 999,
-        img: '25.jpg',
+        img: 'images/25.jpg',
         images: [
-            '251.jpg',
-            '252.jpg',
-            '253.jpg'
+            'images/251.jpg',
+            'images/252.jpg',
+            'images/253.jpg'
         ],
         desc: 'Bold colour, big attitude, zero hesitation — the Campus FILT Women’s Sneakers are made for standing out. The mesh and PVC upper keeps things breathable while holding a structured, fashion-forward shape. Beneath you, the chunky EVA midsole delivers that elevated feel without weighing you down, giving every step a confident, grounded bounce. The Memory Insole adds soft, step-in comfort that keeps things easy even on long days. With its striking pink base and electric lime accents, this pair is pure statement energy — fun, fearless, and perfect for days when your sneakers lead the look.',
         category: 'women'
@@ -2234,11 +2444,11 @@ let shoes = [
         href: '#product-26',
         name: 'Bacca Bucci Men Suede Lace Up Sneaker Shoes',
         price: 1299,
-        img: '26.jpg',
+        img: 'images/26.jpg',
         images: [
-            '261.jpg',
-            '262.jpg',
-            '263.jpg'
+            'images/261.jpg',
+            'images/262.jpg',
+            'images/263.jpg'
         ],
         desc: 'Sports fusion fashion, technology used in the upper and sole material. Application of skin-friendly suede and TPR outsole.',
         category: 'sports'
@@ -2249,11 +2459,11 @@ let shoes = [
         href: '#product-27',
         name: 'ASIAN Men\'s TARZAN-11 Casual Sneaker Shoes',
         price: 899,
-        img: '27.jpg',
+        img: 'images/27.jpg',
         images: [
-            '271.jpg',
-            '272.jpg',
-            '273.jpg'
+            'images/271.jpg',
+            'images/272.jpg',
+            'images/273.jpg'
         ],
         desc: 'ASIAN Men\'s TARZAN-11 Casual Sneaker Shoes | Comfortable Walking, Running & Casual Shoes | Stylish Lightweight Design with Steady Grip.',
         category: 'men'
@@ -2264,11 +2474,11 @@ let shoes = [
         href: '#product-28',
         name: 'Lotto Women Mavin Court Sneakers',
         price: 1699,
-        img: '282.jpg',
+        img: 'images/282.jpg',
         images: [
-            '281.jpg',
-            '28.jpg',
-            '283.jpg'
+            'images/281.jpg',
+            'images/28.jpg',
+            'images/283.jpg'
         ],
         desc: 'I’m Mavin Court, crafted in synthetic leather - classic court DNA infused with everyday streetwear flair. My Italian flag loop is more than just a detail, it’s a nod to my roots, stitched in with pride. Every time you lace me up, you’re wearing a piece of design history. My outsole is full rubber, strong, grounded, reliable. Grip you can trust and comfort that lasts, whether you’re pacing through busy streets or slowing it down on weekends. Inside, I keep things cushioned and easy, because style without comfort isn’t style at all. Classic court DNA infused with everyday streetwear flair - step out in the city, I’ll always keep you in play.',
         category: 'women'
@@ -2279,11 +2489,11 @@ let shoes = [
         href: '#product-29',
         name: 'New Balance Mens Bb480 Sneaker',
         price: 45000,
-        img: '29.jpg',
+        img: 'images/29.jpg',
         images: [
-            '291.jpg',
-            '292.jpg',
-            '293.jpg'
+            'images/291.jpg',
+            'images/292.jpg',
+            'images/293.jpg'
         ],
         desc: 'Inspired by original game-day silhouettes, the 480 is simple, clean and classic.',
         category: 'sports'
@@ -2295,6 +2505,11 @@ let currentSearch = '';
 let currentSlide = 0;
 let currentProduct = {};
 let sliderInterval = null;
+let previousScrollY = 0;
+
+if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+}
 
 let images = [
     "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=400&q=80",
@@ -2440,6 +2655,7 @@ function openProduct(index, pushHistory = true) {
     currentProduct = shoes.find(shoe => shoe.id === index) || shoes[index];
     if (!currentProduct) return;
 
+    previousScrollY = window.scrollY || window.pageYOffset;
     currentDetailImage = 0;
     document.querySelector('header').style.display = 'none';
     document.querySelector('.banner').style.display = 'none';
@@ -2447,6 +2663,7 @@ function openProduct(index, pushHistory = true) {
     document.querySelector('.filter-section').style.display = 'none';
     document.getElementById("homePage").style.display = "none";
     document.getElementById("productPage").style.display = "block";
+    window.scrollTo({ top: 0, behavior: 'smooth' });
     document.getElementById("detailName").innerText = currentProduct.name;
     document.getElementById("detailPrice").innerText = getDiscountedPrice(currentProduct);
     const detailOriginal = document.getElementById("detailOriginalPrice");
@@ -2572,8 +2789,18 @@ function goBack(replaceState = false) {
 
     if (replaceState) {
         history.replaceState({ page: 'home' }, 'Home', window.location.pathname);
+        if (previousScrollY) {
+            window.scrollTo({ top: previousScrollY, behavior: 'smooth' });
+            previousScrollY = 0;
+        }
     } else if (window.location.hash.startsWith('#product-')) {
         history.back();
+        if (previousScrollY) {
+            setTimeout(() => {
+                window.scrollTo({ top: previousScrollY, behavior: 'auto' });
+                previousScrollY = 0;
+            }, 50);
+        }
     }
 }
 
@@ -2592,6 +2819,12 @@ window.addEventListener('popstate', event => {
         if (bannerEl) bannerEl.style.display = '';
         if (featuresEl) featuresEl.style.display = '';
         if (filterEl) filterEl.style.display = '';
+        if (previousScrollY) {
+            setTimeout(() => {
+                window.scrollTo({ top: previousScrollY, behavior: 'auto' });
+                previousScrollY = 0;
+            }, 50);
+        }
     }
 });
 
